@@ -51,7 +51,9 @@ const setActiveViewports = () => {
 
   switch (backstopViewport) {
     case 'all':
-      viewports = allViewports;
+      for (const viewportKey of Object.keys(allViewports)) {
+        viewports.push(allViewports[viewportKey]);
+      }
       break;
 
     default:
