@@ -127,8 +127,6 @@ scenarios.forEach(scenario => {
   testConfig.scenarios.push(testScenario);
 });
 
-console.log(`Running backstop with ${backstopViewport} viewport against ${referenceDomain} to get the reference screenshots.`);
-
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 const getRetryDelayMs = (retryAfterHeader, attempt) => {
@@ -198,6 +196,8 @@ const checkStatusCodes = async () => {
   return hasErrors;
 };
 
+console.log(`Checking status codes for all URLs on ${referenceDomain} and ${testDomain}...`);
+
 checkStatusCodes().then((hasErrors) => {
   if (hasErrors) {
     console.error('One or more URLs returned an error status code. Aborting visual regression tests.');
@@ -205,6 +205,8 @@ checkStatusCodes().then((hasErrors) => {
   }
 
   console.log('All URLs returned successful status codes. Proceeding with visual regression tests.');
+
+  console.log(`Running backstop with ${backstopViewport} viewport against ${referenceDomain} to get the reference screenshots.`);
 
   backstop('reference', { config: referenceConfig })
     .then(() => {
