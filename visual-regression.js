@@ -12,7 +12,8 @@ const httpsAgent = new https.Agent({
 const referenceDomain = `${process.env.REFERENCE_DOMAIN}`;
 const testDomain = `${process.env.TEST_DOMAIN}`;
 
-const backstopViewport = process.env.BACKSTOP_VIEWPORT;
+const backstopViewport = process.env.BACKSTOP_VIEWPORT || 'large';
+
 const backstopAsyncCaptureLimit = Number.parseInt(process.env.BACKSTOP_ASYNC_CAPTURE_LIMIT || '5', 10);
 const backstopAsyncCompareLimit = Number.parseInt(process.env.BACKSTOP_ASYNC_COMPARE_LIMIT || '50', 10);
 const statusCheckDelayMs = Number.parseInt(process.env.STATUS_CHECK_DELAY_MS || '500', 10);
@@ -54,12 +55,13 @@ const setActiveViewports = () => {
       break;
 
     default:
-      viewports.push(allViewports[process.env.BACKSTOP_VIEWPORT]);
+      viewports.push(allViewports[backstopViewport]);
   }
 
   return viewports;
 };
 
+console.log(`Using BACKSTOP_VIEWPORT=${backstopViewport} for visual regression tests.`);
 const activeViewports = setActiveViewports();
 
 if (!activeViewports || activeViewports.length === 0) {
