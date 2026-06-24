@@ -1,0 +1,25 @@
+{
+  "name": "visual-regression",
+  "version": "1.0.0",
+  "description": "Visual regression testing using BackstopJS",
+  "main": "visual-regression.js",
+  "scripts": {
+    "postinstall": "./setup.sh",
+    "test": "node visual-regression.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malcomio/visual-regression.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/malcomio/visual-regression/issues"
+  },
+  "homepage": "https://github.com/malcomio/visual-regression#readme",
+  "dependencies": {
+    "axios": "^1.18.1",
+    "backstopjs": "^6.3.25",
+    "dotenv": "^17.4.2"
+  }
+}

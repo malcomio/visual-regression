@@ -1,0 +1,6 @@
+.env
+paths.js
+node_modules
+.idea
+reports
+backstop_data
