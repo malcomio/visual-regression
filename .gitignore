@@ -1,6 +1,7 @@
 .env
 config.js
 paths.js
+viewports.js
 node_modules
 .idea
 reports

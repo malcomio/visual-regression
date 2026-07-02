@@ -14,3 +14,8 @@ fi
 if ! [[ -f config.js ]]; then
   cp config.example.js config.js
 fi
+
+# Copy the viewports.example file if viewports.js does not already exist.
+if ! [[ -f viewports.js ]]; then
+  cp viewports.example.js viewports.js
+fi
