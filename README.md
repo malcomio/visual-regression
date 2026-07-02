@@ -28,3 +28,8 @@ The report will be saved to `backstop_data/html_report`, and a web browser will 
 ### Request throttling options
 
 If you find that your requests are being blocked, adjust the options in `.env` to reduce the number of requests.
+
+### HTTP Basic authentication
+
+If your test environment is behind basic auth, edit `.env` to set `BASIC_AUTH_USER` and `BASIC_AUTH_PASSWORD`
+
