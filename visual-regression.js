@@ -22,6 +22,7 @@ const statusCheckRetryBaseDelayMs = Number.parseInt(process.env.STATUS_CHECK_RET
 
 let { scenarios } = require('./paths');
 
+const { config } = require('./config');
 
 const allViewports = {
   'phone-small': {
@@ -71,32 +72,10 @@ if (!activeViewports || activeViewports.length === 0) {
   process.exit(1);
 }
 
-const config = {
-  'id': 'malcomio-visual-regression',
-  'viewports': activeViewports,
-  'scenarios': [],
-  'scenarioDefaults': {
-    'delay': 4000,
-    'mismatchThreshold': 1,
-    'onReadyScript': 'puppet/onReady.js',
-  },
-  'paths': {
-    'bitmaps_reference': 'backstop_data/bitmaps_reference',
-    'bitmaps_test': 'backstop_data/bitmaps_test',
-    'engine_scripts': 'backstop_data/engine_scripts',
-    'html_report': 'backstop_data/html_report',
-    'ci_report': 'backstop_data/ci_report',
-  },
-  'report': ['browser', 'CI'],
-  'engine': 'puppeteer',
-  'engineOptions': {
-    'args': ['--no-sandbox'],
-  },
-  'asyncCaptureLimit': backstopAsyncCaptureLimit,
-  'asyncCompareLimit': backstopAsyncCompareLimit,
-  'debug': false,
-  'debugWindow': false,
-};
+config.viewports = activeViewports;
+
+config.asyncCaptureLimit = backstopAsyncCaptureLimit;
+config.asyncCompareLimit = backstopAsyncCompareLimit;
 
 const referenceConfig = structuredClone(config);
 const testConfig = structuredClone(config);

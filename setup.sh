@@ -9,3 +9,8 @@ fi
 if ! [[ -f paths.js ]]; then
   cp paths.example.js paths.js
 fi
+
+# Copy the config.example file if config.js does not already exist.
+if ! [[ -f config.js ]]; then
+  cp config.example.js config.js
+fi

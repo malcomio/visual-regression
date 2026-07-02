@@ -9,7 +9,8 @@ For example, when upgrading dependencies, it allows you to compare production wi
 1. ensure you have [NodeJS](https://nodejs.org/) installed
 2. `npm install` in this directory.
 3. Edit `.env` to define your domains
-4. Edit `paths.js` to define the relevant scenarios for your website - see [the BackstopJS documentation](https://github.com/garris/BackstopJS#scenario-properties) for details
+4. Edit `config.js` to specify your BackstopJS configuration
+5. Edit `paths.js` to define the relevant scenarios for your website - see [the BackstopJS documentation](https://github.com/garris/BackstopJS#scenario-properties) for details
 
 ## Running tests
 
